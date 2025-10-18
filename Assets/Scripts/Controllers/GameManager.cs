@@ -53,6 +53,8 @@ public class GameManager : MonoBehaviour
 
         m_uiMenu = FindObjectOfType<UIMainManager>();
         m_uiMenu.Setup(this);
+
+        ItemSO.LoadItemSO();
     }
 
     void Start()

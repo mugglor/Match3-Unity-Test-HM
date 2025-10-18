@@ -42,6 +42,7 @@ public class Board
     private void CreateBoard()
     {
         Vector3 origin = new Vector3(-boardSizeX * 0.5f + 0.5f, -boardSizeY * 0.5f + 0.5f, 0f);
+        //TODO
         GameObject prefabBG = Resources.Load<GameObject>(Constants.PREFAB_CELL_BACKGROUND);
         for (int x = 0; x < boardSizeX; x++)
         {
@@ -80,14 +81,14 @@ public class Board
             {
                 Cell cell = m_cells[x, y];
                 NormalItem item = new NormalItem();
-
-                List<NormalItem.eNormalType> types = new List<NormalItem.eNormalType>();
+                //TODO
+                List<NormalItemSO> types = new List<NormalItemSO>();
                 if (cell.NeighbourBottom != null)
                 {
                     NormalItem nitem = cell.NeighbourBottom.Item as NormalItem;
                     if (nitem != null)
                     {
-                        types.Add(nitem.ItemType);
+                        types.Add(nitem.itemSO as NormalItemSO);
                     }
                 }
 
@@ -96,7 +97,7 @@ public class Board
                     NormalItem nitem = cell.NeighbourLeft.Item as NormalItem;
                     if (nitem != null)
                     {
-                        types.Add(nitem.ItemType);
+                        types.Add(nitem.itemSO as NormalItemSO);
                     }
                 }
 
@@ -146,7 +147,7 @@ public class Board
                 if (!cell.IsEmpty) continue;
 
                 NormalItem item = new NormalItem();
-
+                //TODO
                 item.SetType(Utils.GetRandomNormalType());
                 item.SetView();
                 item.SetViewRoot(m_root);
@@ -264,13 +265,13 @@ public class Board
         switch (dir)
         {
             case eMatchDirection.ALL:
-                item.SetType(BonusItem.eBonusType.ALL);
+                item.SetType(eBonusType.ALL);
                 break;
             case eMatchDirection.HORIZONTAL:
-                item.SetType(BonusItem.eBonusType.HORIZONTAL);
+                item.SetType(eBonusType.HORIZONTAL);
                 break;
             case eMatchDirection.VERTICAL:
-                item.SetType(BonusItem.eBonusType.VERTICAL);
+                item.SetType(eBonusType.VERTICAL);
                 break;
         }
 
@@ -362,7 +363,7 @@ public class Board
                 foreach (var cell in matches)
                 {
                     BonusItem item = cell.Item as BonusItem;
-                    if (item == null || item.ItemType == BonusItem.eBonusType.HORIZONTAL)
+                    if (item == null || item.ItemType == eBonusType.HORIZONTAL)
                     {
                         result.Add(cell);
                     }
@@ -372,7 +373,7 @@ public class Board
                 foreach (var cell in matches)
                 {
                     BonusItem item = cell.Item as BonusItem;
-                    if (item == null || item.ItemType == BonusItem.eBonusType.VERTICAL)
+                    if (item == null || item.ItemType == eBonusType.VERTICAL)
                     {
                         result.Add(cell);
                     }
@@ -382,7 +383,7 @@ public class Board
                 foreach (var cell in matches)
                 {
                     BonusItem item = cell.Item as BonusItem;
-                    if (item == null || item.ItemType == BonusItem.eBonusType.ALL)
+                    if (item == null || item.ItemType == eBonusType.ALL)
                     {
                         result.Add(cell);
                     }

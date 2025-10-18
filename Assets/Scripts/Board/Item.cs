@@ -11,22 +11,28 @@ public class Item
 
     public Transform View { get; private set; }
 
+    public ItemSO itemSO { get; private set; }
 
+    protected void SetItemSO(ItemSO item)
+    {
+        itemSO = item;
+    }
     public virtual void SetView()
     {
-        string prefabname = GetPrefabName();
+        // string prefabname = GetPrefabName();
 
-        if (!string.IsNullOrEmpty(prefabname))
+        // if (!string.IsNullOrEmpty(prefabname))
+        // {
+        GameObject prefab = itemSO.prefab;
+        if (prefab)
         {
-            GameObject prefab = Resources.Load<GameObject>(prefabname);
-            if (prefab)
-            {
-                View = GameObject.Instantiate(prefab).transform;
-            }
+            View = GameObject.Instantiate(prefab).transform;
+            View.GetComponent<SpriteRenderer>().sprite = itemSO.sprite;
         }
+        // }
     }
 
-    protected virtual string GetPrefabName() { return string.Empty; }
+    // protected virtual string GetPrefabName() { return string.Empty; }
 
     public virtual void SetCell(Cell cell)
     {

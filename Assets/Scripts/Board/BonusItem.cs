@@ -5,41 +5,48 @@ using UnityEngine;
 
 public class BonusItem : Item
 {
-    public enum eBonusType
-    {
-        NONE,
-        HORIZONTAL,
-        VERTICAL,
-        ALL
-    }
+    // public enum eBonusType
+    // {
+    //     NONE,
+    //     HORIZONTAL,
+    //     VERTICAL,
+    //     ALL
+    // }
 
-    public eBonusType ItemType;
+    public eBonusType ItemType => GetBonusType();
+
+    public eBonusType GetBonusType()
+    {
+        BonusItemSO bonusItemSO = itemSO as BonusItemSO;
+        return bonusItemSO.bonusType;
+    }
 
     public void SetType(eBonusType type)
     {
-        ItemType = type;
+        // ItemType = type;
+        SetItemSO(BonusItemSO.GetBonusItemSOByType(type));
     }
 
-    protected override string GetPrefabName()
-    {
-        string prefabname = string.Empty;
-        switch (ItemType)
-        {
-            case eBonusType.NONE:
-                break;
-            case eBonusType.HORIZONTAL:
-                prefabname = Constants.PREFAB_BONUS_HORIZONTAL;
-                break;
-            case eBonusType.VERTICAL:
-                prefabname = Constants.PREFAB_BONUS_VERTICAL;
-                break;
-            case eBonusType.ALL:
-                prefabname = Constants.PREFAB_BONUS_BOMB;
-                break;
-        }
+    // protected override string GetPrefabName()
+    // {
+    //     string prefabname = string.Empty;
+    //     switch (ItemType)
+    //     {
+    //         case eBonusType.NONE:
+    //             break;
+    //         case eBonusType.HORIZONTAL:
+    //             prefabname = Constants.PREFAB_BONUS_HORIZONTAL;
+    //             break;
+    //         case eBonusType.VERTICAL:
+    //             prefabname = Constants.PREFAB_BONUS_VERTICAL;
+    //             break;
+    //         case eBonusType.ALL:
+    //             prefabname = Constants.PREFAB_BONUS_BOMB;
+    //             break;
+    //     }
 
-        return prefabname;
-    }
+    //     return prefabname;
+    // }
 
     internal override bool IsSameType(Item other)
     {

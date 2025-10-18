@@ -52,6 +52,11 @@ public class BoardController : MonoBehaviour
         FindMatchesAndCollapse();
     }
 
+    public void Refill()
+    {
+        StartCoroutine(RefillBoardCoroutine());
+    }
+
     private void OnGameStateChange(GameManager.eStateGame state)
     {
         switch (state)
@@ -250,8 +255,9 @@ public class BoardController : MonoBehaviour
         m_board.ExplodeAllItems();
 
         yield return new WaitForSeconds(0.2f);
+        m_gameOver = false;
 
-        m_board.Fill();
+        m_board.Refill();
 
         yield return new WaitForSeconds(0.2f);
 

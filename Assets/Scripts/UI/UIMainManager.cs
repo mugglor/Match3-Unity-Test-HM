@@ -118,4 +118,10 @@ public class UIMainManager : MonoBehaviour
     {
         m_gameManager.SetState(GameManager.eStateGame.GAME_STARTED);
     }
+
+    internal void Restart()
+    {
+        m_gameManager.RestartLevel();
+        m_gameManager.SetState(GameManager.eStateGame.GAME_STARTED);
+    }
 }

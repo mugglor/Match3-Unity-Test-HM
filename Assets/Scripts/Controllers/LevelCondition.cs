@@ -11,20 +11,23 @@ public class LevelCondition : MonoBehaviour
     protected Text m_txt;
 
     protected bool m_conditionCompleted = false;
-
+    //TODO
     public virtual void Setup(float value, Text txt)
     {
         m_txt = txt;
+        m_conditionCompleted = false;
     }
 
     public virtual void Setup(float value, Text txt, GameManager mngr)
     {
         m_txt = txt;
+        m_conditionCompleted = false;
     }
 
     public virtual void Setup(float value, Text txt, BoardController board)
     {
         m_txt = txt;
+        m_conditionCompleted = false;
     }
 
     protected virtual void UpdateText() { }

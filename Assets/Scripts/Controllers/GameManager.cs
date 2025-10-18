@@ -104,6 +104,27 @@ public class GameManager : MonoBehaviour
         State = eStateGame.GAME_STARTED;
     }
 
+    public void RestartLevel()
+    {
+        // GameOver();
+
+        if (m_boardController == null) return;
+
+        if (m_levelCondition is LevelTime)
+            m_levelCondition.Setup(m_gameSettings.LevelTime, m_uiMenu.GetLevelConditionView(), this);
+        if (m_levelCondition is LevelMoves)
+        {
+            ClearLevelCondition();
+            m_levelCondition = this.gameObject.AddComponent<LevelMoves>();
+            m_levelCondition.Setup(m_gameSettings.LevelMoves, m_uiMenu.GetLevelConditionView(), m_boardController);
+            m_levelCondition.ConditionCompleteEvent += GameOver;
+
+        }
+
+        m_boardController.Refill();
+
+    }
+
     public void GameOver()
     {
         StartCoroutine(WaitBoardController());
@@ -117,6 +138,7 @@ public class GameManager : MonoBehaviour
             Destroy(m_boardController.gameObject);
             m_boardController = null;
         }
+        ClearLevelCondition();
     }
 
     private IEnumerator WaitBoardController()
@@ -130,6 +152,11 @@ public class GameManager : MonoBehaviour
 
         State = eStateGame.GAME_OVER;
 
+        // ClearLevelCondition();
+    }
+
+    private void ClearLevelCondition()
+    {
         if (m_levelCondition != null)
         {
             m_levelCondition.ConditionCompleteEvent -= GameOver;

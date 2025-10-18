@@ -7,12 +7,15 @@ using UnityEngine.UI;
 public class UIPanelPause : MonoBehaviour, IMenu
 {
     [SerializeField] private Button btnClose;
+    [SerializeField] private Button btnRestart;
+
 
     private UIMainManager m_mngr;
 
     private void Awake()
     {
         btnClose.onClick.AddListener(OnClickClose);
+        btnRestart.onClick.AddListener(OnClickRestart);
     }
 
     private void OnDestroy()
@@ -28,6 +31,10 @@ public class UIPanelPause : MonoBehaviour, IMenu
     private void OnClickClose()
     {
         m_mngr.ShowGameMenu();
+    }
+    private void OnClickRestart()
+    {
+        m_mngr.Restart();
     }
 
     public void Show()

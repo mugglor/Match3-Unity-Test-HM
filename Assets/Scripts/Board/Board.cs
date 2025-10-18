@@ -20,6 +20,7 @@ public class Board
     private int boardSizeY;
 
     private Cell[,] m_cells;
+    private NormalItemSO[,] m_beginCellItems;
 
     private Transform m_root;
 
@@ -35,6 +36,8 @@ public class Board
         this.boardSizeY = gameSettings.BoardSizeY;
 
         m_cells = new Cell[boardSizeX, boardSizeY];
+        m_beginCellItems = new NormalItemSO[boardSizeX, boardSizeY];
+
 
         CreateBoard();
     }
@@ -42,7 +45,7 @@ public class Board
     private void CreateBoard()
     {
         Vector3 origin = new Vector3(-boardSizeX * 0.5f + 0.5f, -boardSizeY * 0.5f + 0.5f, 0f);
-        //TODO
+
         GameObject prefabBG = Resources.Load<GameObject>(Constants.PREFAB_CELL_BACKGROUND);
         for (int x = 0; x < boardSizeX; x++)
         {
@@ -81,7 +84,6 @@ public class Board
             {
                 Cell cell = m_cells[x, y];
                 NormalItem item = new NormalItem();
-                //TODO
                 List<NormalItemSO> types = new List<NormalItemSO>();
                 if (cell.NeighbourBottom != null)
                 {
@@ -102,6 +104,31 @@ public class Board
                 }
 
                 item.SetType(Utils.GetRandomNormalTypeExcept(types.ToArray()));
+                item.SetView();
+                item.SetViewRoot(m_root);
+
+                cell.Assign(item);
+                cell.ApplyItemPosition(false);
+
+                m_beginCellItems[x, y] = item.itemSO as NormalItemSO;
+            }
+        }
+
+
+    }
+
+    internal void Refill()
+    {
+        for (int x = 0; x < boardSizeX; x++)
+        {
+            for (int y = 0; y < boardSizeY; y++)
+            {
+                Cell cell = m_cells[x, y];
+                NormalItem item = new NormalItem();
+
+                NormalItemSO beginItemSO = m_beginCellItems[x, y];
+
+                item.SetType(beginItemSO);
                 item.SetView();
                 item.SetViewRoot(m_root);
 

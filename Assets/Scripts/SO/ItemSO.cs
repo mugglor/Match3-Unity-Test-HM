@@ -16,26 +16,6 @@ public class ItemSO : ScriptableObject
     }
 }
 
-[CreateAssetMenu(fileName = "BonusItemSO", menuName = "ItemSO/Bonus")]
-public class BonusItemSO : ItemSO
-{
-    public eBonusType bonusType;
-
-    public static BonusItemSO GetBonusItemSOByType(eBonusType type)
-    {
-        return itemSOs.Where(item => item is BonusItemSO).Cast<BonusItemSO>().FirstOrDefault();
-    }
-}
-
-[CreateAssetMenu(fileName = "NormalItemSO", menuName = "ItemSO/Normal")]
-public class NormalItemSO : ItemSO
-{
-    public static List<NormalItemSO> GetListNormalItemSO()
-    {
-        return itemSOs.Where(item => item is NormalItemSO).Cast<NormalItemSO>().ToList();
-    }
-}
-
 public enum eBonusType
 {
     NONE,

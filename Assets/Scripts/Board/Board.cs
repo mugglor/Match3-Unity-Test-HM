@@ -201,6 +201,8 @@ public class Board
 
                 cell.Assign(item);
                 cell.ApplyItemPosition(true);
+
+                UpdateTypeCountOnBoard(item.itemSO as NormalItemSO);
             }
         }
     }

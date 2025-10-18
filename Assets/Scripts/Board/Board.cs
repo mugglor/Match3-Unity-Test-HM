@@ -25,6 +25,7 @@ public class Board
     private Transform m_root;
 
     private int m_matchMin;
+    Dictionary<NormalItemSO, int> m_typeCountOnBoard;
 
     public Board(Transform transform, GameSettings gameSettings)
     {
@@ -57,6 +58,7 @@ public class Board
 
                 Cell cell = go.GetComponent<Cell>();
                 cell.Setup(x, y);
+                cell.OnExplodeItemEvent += OnExplodeItem;
 
                 m_cells[x, y] = cell;
             }
@@ -73,6 +75,8 @@ public class Board
                 if (x > 0) m_cells[x, y].NeighbourLeft = m_cells[x - 1, y];
             }
         }
+
+        m_typeCountOnBoard = new Dictionary<NormalItemSO, int>();
 
     }
 
@@ -110,6 +114,8 @@ public class Board
                 cell.Assign(item);
                 cell.ApplyItemPosition(false);
 
+                UpdateTypeCountOnBoard(item.itemSO as NormalItemSO);
+
                 m_beginCellItems[x, y] = item.itemSO as NormalItemSO;
             }
         }
@@ -134,6 +140,9 @@ public class Board
 
                 cell.Assign(item);
                 cell.ApplyItemPosition(false);
+
+                UpdateTypeCountOnBoard(item.itemSO as NormalItemSO);
+
             }
         }
     }
@@ -173,9 +182,20 @@ public class Board
                 Cell cell = m_cells[x, y];
                 if (!cell.IsEmpty) continue;
 
+                List<NormalItemSO> types = new List<NormalItemSO>();
+
+                if (cell.NeighbourLeft != null && !cell.NeighbourLeft.IsEmpty)
+                    types.Add(cell.NeighbourLeft.Item.itemSO as NormalItemSO);
+                if (cell.NeighbourRight != null && !cell.NeighbourRight.IsEmpty)
+                    types.Add(cell.NeighbourRight.Item.itemSO as NormalItemSO);
+                if (cell.NeighbourUp != null && !cell.NeighbourUp.IsEmpty)
+                    types.Add(cell.NeighbourUp.Item.itemSO as NormalItemSO);
+                if (cell.NeighbourBottom != null && !cell.NeighbourBottom.IsEmpty)
+                    types.Add(cell.NeighbourBottom.Item.itemSO as NormalItemSO);
+
                 NormalItem item = new NormalItem();
                 //TODO
-                item.SetType(Utils.GetRandomNormalType());
+                item.SetType(GetLeastItemTypeOnBoard(types.ToArray()));
                 item.SetView();
                 item.SetViewRoot(m_root);
 
@@ -183,6 +203,24 @@ public class Board
                 cell.ApplyItemPosition(true);
             }
         }
+    }
+
+    private NormalItemSO GetLeastItemTypeOnBoard(NormalItemSO[] types)
+    {
+        return m_typeCountOnBoard.OrderBy(pair => pair.Value).Select(pair => pair.Key).Except(types).FirstOrDefault();
+    }
+
+    private void UpdateTypeCountOnBoard(NormalItemSO normalItemSO, int count = 1)
+    {
+        if (m_typeCountOnBoard.ContainsKey(normalItemSO))
+        {
+            m_typeCountOnBoard[normalItemSO] += count;
+        }
+        else
+        {
+            m_typeCountOnBoard.Add(normalItemSO, count);
+        }
+
     }
 
     internal void ExplodeAllItems()
@@ -700,6 +738,14 @@ public class Board
                 GameObject.Destroy(cell.gameObject);
                 m_cells[x, y] = null;
             }
+        }
+    }
+
+    internal void OnExplodeItem(ItemSO itemSO)
+    {
+        if (itemSO is NormalItemSO)
+        {
+            UpdateTypeCountOnBoard(itemSO as NormalItemSO, -1);
         }
     }
 }

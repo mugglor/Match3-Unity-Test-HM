@@ -3,6 +3,8 @@ using UnityEngine;
 
 public class Cell : MonoBehaviour
 {
+    public event Action<ItemSO> OnExplodeItemEvent = delegate { };
+
     public int BoardX { get; private set; }
 
     public int BoardY { get; private set; }
@@ -71,7 +73,7 @@ public class Cell : MonoBehaviour
     internal void ExplodeItem()
     {
         if (Item == null) return;
-
+        OnExplodeItemEvent(Item.itemSO);
         Item.ExplodeView();
         Item = null;
     }
